@@ -3,5 +3,14 @@
 version = 4
 
 [[package]]
+name = "enumerate-base"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a17c00060e0838aec8d919ca57a1cf4fec50e912924be0c5276d620e21a3a664"
+
+[[package]]
 name = "enumerate-number"
-version = "0.1.2"
+version = "0.1.3"
+dependencies = [
+ "enumerate-base",
+]

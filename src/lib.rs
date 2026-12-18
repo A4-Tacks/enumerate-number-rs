@@ -175,6 +175,16 @@ pub trait EnumerateNumber: Iterator + Sized {
 }
 impl<I: Iterator> EnumerateNumber for I { }
 
+#[cfg(feature = "enumerate-base")]
+impl<I, C> enumerate_base::EnumerateBaseExt<C> for Enumerate<I, C>
+where I: Iterator,
+      C: Counter + core::ops::Add,
+{
+    fn base(self, base: C) -> enumerate_base::EnumerateBase<Self, C> {
+        enumerate_base::IteratorEnumerateBaseExt::enumerate_base(self, base)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -282,5 +292,16 @@ mod tests {
         assert_eq!(iter.nth_back(1), Some((3, 3)));
         assert_eq!(iter.nth(0), Some((0, 0)));
         assert_eq!(iter.nth(0), Some((1, 1)));
+    }
+
+    #[test]
+    #[cfg(feature = "enumerate-base")]
+    fn base_dep() {
+        use enumerate_base::EnumerateBaseExt;
+        let mut iter = (0..3).enumerate_f32().base(2.0);
+        assert_eq!(iter.next(), Some((2.0, 0)));
+        assert_eq!(iter.next(), Some((3.0, 1)));
+        assert_eq!(iter.next(), Some((4.0, 2)));
+        assert_eq!(iter.next(), None);
     }
 }
