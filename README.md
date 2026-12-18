@@ -1,4 +1,6 @@
-`Iterator::enumerate`, but use u32, i64, f32 etc
+Similar `Iterator::enumerate`, but use u32, i64, f32 etc
+
+**NOTE**: Edge cases may accuracy loss, truncation, wrapping, saturating and panic
 
 # Examples
 ```rust

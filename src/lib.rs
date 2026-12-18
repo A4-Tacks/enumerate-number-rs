@@ -2,10 +2,14 @@
 #![no_std]
 use core::iter::FusedIterator;
 
-#[doc(hidden)]
 pub trait Counter: Copy + Default {
+    /// `*self += 1 as Self`
     fn inc(&mut self);
+
+    /// `*self -= 1 as Self`
     fn dec(&mut self);
+
+    /// `*self += n as Self`
     fn inc_n(&mut self, n: usize);
 }
 macro_rules! impl_counter {
